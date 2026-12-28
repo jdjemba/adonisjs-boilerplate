@@ -1,0 +1,8 @@
+# FLOW-WORKTREE-START (./)
+.flow/docs/
+.flow/lenses/
+.claude/skills/flow-*
+.claude/agents/flow-*
+.agents/skills/flow-*
+.codex/agents/flow-*
+# FLOW-WORKTREE-END (./)

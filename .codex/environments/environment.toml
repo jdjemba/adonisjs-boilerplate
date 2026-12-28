@@ -1,0 +1,6 @@
+version = 1
+name = "ecommerce"
+
+[setup]
+script = "node -e \"'flow-worktree-copy(./)';const fs=require('fs'),p=require('path');const s=process.env.CODEX_SOURCE_TREE_PATH,t=process.env.CODEX_WORKTREE_PATH||process.cwd();if(s==undefined||p.resolve(s)==p.resolve(t))process.exit(0);for(const e of ['.flow/docs','.flow/lenses','.claude/skills/flow-*','.claude/agents/flow-*','.agents/skills/flow-*','.codex/agents/flow-*']){const d=p.dirname(e),b=p.basename(e),w=b.endsWith('*');const n=w?(fs.existsSync(p.join(s,d))?fs.readdirSync(p.join(s,d)).filter(x=>x.startsWith(b.slice(0,-1))):[]):[b];for(const x of n){const f=p.join(s,d,x);if(fs.existsSync(f))fs.cpSync(f,p.join(t,d,x),{recursive:true})}}\""
+

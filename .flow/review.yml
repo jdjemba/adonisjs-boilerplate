@@ -1,0 +1,49 @@
+maxFindings: 10
+maxParallel: 4
+accepted:
+  - lens: review-tests
+    finding: Direct unit test of a service in tests/unit/
+    reason: Stage 1 of docs/agents/feature-workflow.md tests services with external fakes directly in tests/unit/ before adding browser tests.
+  - lens: review-tests
+    finding: Running the same core cases against both a fake and a real external adapter
+    reason: Stage 3 of docs/agents/feature-workflow.md verifies parity between each external fake and its real adapter in tests/functional/.
+models:
+  claude:
+    model: opus
+    effort: medium
+  codex:
+    model: gpt-6.1-sol
+lenses:
+  - ref: .flow/lenses/review-access-control.md
+    globs: ['app/**']
+  - ref: .flow/lenses/review-response-exposure.md
+    globs: ['app/**', 'inertia/**/*.{ts,tsx,vue}', 'resources/views/**']
+  - ref: .flow/lenses/review-response-design.md
+    globs: ['app/**', 'inertia/**/*.{ts,tsx,vue}', 'resources/views/**']
+  - ref: .flow/lenses/review-cruddy-controllers.md
+    globs: ['app/controllers/**', 'start/routes.ts']
+    severity: nit
+  - ref: .flow/lenses/review-migration-safety.md
+    globs: ['database/migrations/**']
+  - ref: .flow/lenses/review-input-validation.md
+    globs: ['app/**', 'database/migrations/**']
+  - ref: .flow/lenses/review-query-cost.md
+    globs: ['app/**']
+  - ref: .flow/lenses/review-code-placement.md
+    globs: ['app/**']
+    severity: nit
+  - ref: .flow/lenses/review-code-style.md
+    globs:
+      [
+        'app/**',
+        'inertia/**/*.{ts,tsx,vue}',
+        'start/**',
+        'database/**',
+        'tests/**',
+        'commands/**',
+        'config/**',
+        'providers/**',
+      ]
+    severity: nit
+  - ref: .flow/lenses/review-tests.md
+    globs: ['app/**', 'tests/**']
