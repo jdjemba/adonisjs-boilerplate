@@ -54,35 +54,7 @@ Now we choose technologies. Each port gets a default Interactor for tests and a 
 
 ## 4. The whole picture
 
-We draw everything in one diagram. Notice the invisible links (`~~~`): they keep the driving ports on the left of the hexagon.
-
-```mermaid
-flowchart LR
-  subgraph app["BlueZone"]
-    ForParkingCars{{"for parking cars"}}
-    ForCheckingCars{{"for checking cars"}}
-    ForObtainingRates{{"for obtaining rates"}}
-    ForStoringPermits{{"for storing permits"}}
-    ForPaying{{"for paying"}}
-    ForGettingTime{{"for getting time"}}
-    ForParkingCars ~~~ ForObtainingRates
-    ForParkingCars ~~~ ForPaying
-    ForCheckingCars ~~~ ForStoringPermits
-    ForCheckingCars ~~~ ForGettingTime
-  end
-  CarDriver(["Car driver"]) --> CarDriverUi["Controller action and Inertia page"] --> ForParkingCars
-  ParkingTests["Japa tests"] --> ForParkingCars
-  Inspector(["Parking inspector"]) --> InspectorUi["Controller action and Inertia page"] --> ForCheckingCars
-  CheckingTests["Japa tests"] --> ForCheckingCars
-  ForObtainingRates --> RateFileReader["Rate file reader"] --> RateFiles[("Rate files")]
-  ForObtainingRates --> RatesFake["In-memory rates fake"]
-  ForStoringPermits --> PermitRepository["Lucid permit repository"] --> PermitDb[("Permit database")]
-  ForStoringPermits --> PermitsFake["In-memory permits fake"]
-  ForPaying --> PaymentClient["Payment HTTP client"] --> PaymentSystem[("Payment system")]
-  ForPaying --> PaymentFake["Payment fake"]
-  ForGettingTime --> SystemClock["System clock"]
-  ForGettingTime --> ClockFake["Fixed clock fake"]
-```
+We draw everything on one page, [bluezone.html](bluezone.html), and link it from this section. Each port has its own row. Notice that the driving ports are on the left of the hexagon and the driven ports on the right. Each default Interactor has a dashed border.
 
 ## 5. Driving ports
 
@@ -102,14 +74,12 @@ P: Issues the permit
 The port offers `getAllRatesByName` and `issuePermit`.
 
 ```ts
-import type { DateTime } from 'luxon'
-
 export abstract class ForParkingCars {
   /**
    * Returns all rates of the city, indexed by rate name.
-   * Throws no exception. Returns an empty map when the city has no rates.
+   * Throws no exception. Returns an empty record when the city has no rates.
    */
-  abstract getAllRatesByName(): Promise<Map<string, RateData>>
+  abstract getAllRatesByName(): Promise<Record<string, RateData>>
 
   /**
    * Issues a permit for a car in a regulated area, valid until a given time,
@@ -143,7 +113,7 @@ export type RateData = {
 export type MoneyDto = { amount: string; currencySymbol: string }
 
 /** Intervals for each day, keyed by ISO weekday (1 = Monday). */
-export type TimeTableDto = { intervalsByWeekday: Map<number, TimeIntervalDto[]> }
+export type TimeTableDto = { intervalsByWeekday: Record<number, TimeIntervalDto[]> }
 
 /** Times as "HH:mm". */
 export type TimeIntervalDto = { minTime: string; maxTime: string }
@@ -151,13 +121,13 @@ export type TimeIntervalDto = { minTime: string; maxTime: string }
 /**
  * carPlate: plate of the car to get the permit for
  * rateName: rate of the area where the car parks
- * endingDateTime: when the permit expires
+ * endingDateTime: when the permit expires, in ISO 8601, such as "2026-03-01T18:00:00Z"
  * paymentCard: card to charge the price to
  */
 export type PermitRequest = {
   carPlate: string
   rateName: string
-  endingDateTime: DateTime
+  endingDateTime: string
   paymentCard: PaymentCardData
 }
 
@@ -174,20 +144,18 @@ export type PaymentCardData = {
 
 /**
  * code: unique identifier of the permit
- * startingDateTime, endingDateTime: the permit period
+ * startingDateTime, endingDateTime: the permit period, in ISO 8601
  * price: amount paid for the permit
  */
 export type PermitTicket = {
   code: string
   carPlate: string
-  startingDateTime: DateTime
-  endingDateTime: DateTime
+  startingDateTime: string
+  endingDateTime: string
   rateName: string
   price: MoneyDto
 }
 ```
-
-`issuePermit` and `illegallyParkedCar` both need the current time, so it comes from a driven port `ForGettingTime` and not from a clock argument.
 
 ### for checking cars
 

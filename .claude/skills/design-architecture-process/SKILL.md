@@ -51,7 +51,7 @@ Done when each port has a default Interactor and a real adapter.
 
 ## 4. Draw the whole picture
 
-Draw one Mermaid diagram, with the rules and the template of [Diagram](reference.md#diagram).
+Draw the diagram as one HTML page with an inline SVG, from the layout and the template of [Diagram](reference.md#diagram). Link the page from the section of the document that shows the whole picture.
 
 Done when the diagram shows each port, each actor or its shared technology, each default Interactor and each real adapter from steps 1 to 3.
 
@@ -62,6 +62,5 @@ For each driving port:
 1. Write the sequence of interactions between the actor and the port.
 2. List the operations that the sequence needs.
 3. Write the provided interface, its data types and its exceptions, following [Provided interfaces](reference.md#provided-interfaces).
-4. If two or more operations need the current time, add the driven port `ForGettingTime` to steps 1 to 4.
 
 Done when each driving port has its sequence and its list of operations. Each type and each exception in its provided interface has a definition.
