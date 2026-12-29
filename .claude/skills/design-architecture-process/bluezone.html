@@ -3,24 +3,51 @@
 <head>
 <meta charset="utf-8">
 <title>BlueZone: the whole picture</title>
+<meta name="color-scheme" content="light dark">
 <style>
-  body { margin: 24px; font-family: system-ui, sans-serif; }
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #0d1117);
+    --text: light-dark(#1f2328, #e6edf3);
+    --line: light-dark(#57606a, #8b949e);
+    --app-fill: light-dark(#eef4fb, #16263a);
+    --app-line: light-dark(#4a78a8, #6ea8e0);
+    --actor-fill: light-dark(#fdf3e1, #3a2a10);
+    --actor-line: light-dark(#b07d2b, #d9a654);
+  }
+  @media (forced-colors: active) {
+    :root {
+      --page: Canvas;
+      --text: CanvasText;
+      --line: CanvasText;
+      --app-fill: Canvas;
+      --app-line: CanvasText;
+      --actor-fill: Canvas;
+      --actor-line: CanvasText;
+    }
+  }
+  body { margin: 24px; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 14px; }
   svg { max-width: 100%; height: auto; font-size: 12px; }
-  text { text-anchor: middle; dominant-baseline: middle; fill: #1f2328; }
-  .hex { fill: #eef4fb; stroke: #4a78a8; stroke-width: 2; }
+  text { text-anchor: middle; dominant-baseline: middle; fill: var(--text); }
+  .hex { fill: var(--app-fill); stroke: var(--app-line); stroke-width: 2; }
   .app-name { font-size: 15px; font-weight: 600; }
-  .port { fill: #ffffff; stroke: #4a78a8; stroke-width: 1.5; }
-  .actor { fill: #fdf3e1; stroke: #b07d2b; stroke-width: 1.5; }
-  .adapter { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
-  .default { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 5 3; }
-  .arrow { stroke: #57606a; stroke-width: 1.5; marker-end: url(#head); }
+  .port { fill: var(--page); stroke: var(--app-line); stroke-width: 1.5; }
+  .actor { fill: var(--actor-fill); stroke: var(--actor-line); stroke-width: 1.5; }
+  .adapter { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+  .default { fill: var(--page); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .arrow { stroke: var(--line); stroke-width: 1.5; marker-end: url(#head); }
+  .head { fill: var(--line); }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 1380 630" role="img" aria-label="BlueZone: the whole picture">
+<figure>
+<svg viewBox="0 0 1380 630" role="img">
+  <title>BlueZone: the whole picture</title>
   <defs>
     <marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a" />
+      <path class="head" d="M0,0 L10,5 L0,10 z" />
     </marker>
   </defs>
 
@@ -62,7 +89,7 @@
   <rect class="default" x="910" y="116" width="240" height="44" />
   <text x="1030" y="138">In-memory rates fake</text>
   <rect class="actor" x="1190" y="88" width="170" height="44" rx="22" />
-  <text x="1275" y="110">Rate files</text>
+  <text x="1275" y="110">Rate provider</text>
   <line class="arrow" x1="860" y1="110" x2="910" y2="82" />
   <line class="arrow" x1="860" y1="110" x2="910" y2="138" />
   <line class="arrow" x1="1150" y1="82" x2="1190" y2="110" />
@@ -75,7 +102,7 @@
   <rect class="default" x="910" y="246" width="240" height="44" />
   <text x="1030" y="268">In-memory permits fake</text>
   <rect class="actor" x="1190" y="218" width="170" height="44" rx="22" />
-  <text x="1275" y="240">Permit database</text>
+  <text x="1275" y="240">Permit storage</text>
   <line class="arrow" x1="860" y1="240" x2="910" y2="212" />
   <line class="arrow" x1="860" y1="240" x2="910" y2="268" />
   <line class="arrow" x1="1150" y1="212" x2="1190" y2="240" />
@@ -106,5 +133,7 @@
   <line class="arrow" x1="860" y1="500" x2="910" y2="528" />
   <line class="arrow" x1="1150" y1="472" x2="1190" y2="500" />
 </svg>
+<figcaption>The Actors, Ports and Adapters tables of the design document give the same content as text.</figcaption>
+</figure>
 </body>
 </html>

@@ -98,13 +98,22 @@ The `viewBox` is 1380 wide, with five columns from left to right.
 | 5      | Driven actors                                    | 1190 | 170   |
 
 - Inside the hexagon, driving ports start at x 520 and driven ports at x 700. Each port is 160 wide.
-- Each port has its own row on its side. Number the ports of a side from 0. Row k has its center at y = 110 + 130 × k.
+- Each port has its own row on its side, in the order of the Ports table. Move the ports of a shared technology to adjacent rows. Number the rows of a side from 0. Row k has its center at y = 110 + 130 × k.
 - A port and its actor are 44 high, centered on the row. The real adapter starts at 50 above the center, and its default Interactor at 6 below it. Both are 44 high.
-- The hexagon starts at y 20 and ends 110 below the center of the last row. The `viewBox` is 20 taller than the end of the hexagon.
+- The hexagon ends at y = E, 110 below the center of the last row. Its six corners are `690,20 870,70 870,E-50 690,E 510,E-50 510,70`. The `viewBox` is E + 20 high.
 - Each box takes one class: `actor`, `adapter`, `default`, `port` or `hex`. A default Interactor has a dashed border.
 - Arrows go from the side that starts the conversation: actor to adapter to port on the left, port to adapter to actor on the right. Each default Interactor has an arrow to its port on the left, and from its port on the right.
 - A technology that several actors share, such as one database, is one actor box, centered between the rows of its ports.
+- An actor box shows the name of the actor from the Actors table. The box of a shared technology shows the name of that technology.
 - An adapter has the same name in the table and in the diagram.
+- Colors come from the custom properties of the template. Each property sets a light and a dark value with `light-dark()`, and a system color in forced colors mode. The page then follows the theme of the reader.
+- Shapes, not colors, tell the boxes apart: a rounded box for an actor and a dashed border for a default Interactor.
+- The `svg` has `role="img"` and a `title` with the name of the app. A `figcaption` points to the tables of the document, which give the same content as text.
+- A label fits on one line up to 22 characters in a port, 24 in an actor box and 34 in an adapter. Split a longer label into two lines with two `tspan` elements:
+
+```html
+<text x="600" y="110"><tspan x="600" dy="-7">for getting</tspan><tspan x="600" dy="14">recommendations</tspan></text>
+```
 
 ### Template
 
@@ -116,24 +125,51 @@ One driving port and one driven port, both in row 0. [bluezone.html](bluezone.ht
 <head>
 <meta charset="utf-8">
 <title>App name: the whole picture</title>
+<meta name="color-scheme" content="light dark">
 <style>
-  body { margin: 24px; font-family: system-ui, sans-serif; }
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #0d1117);
+    --text: light-dark(#1f2328, #e6edf3);
+    --line: light-dark(#57606a, #8b949e);
+    --app-fill: light-dark(#eef4fb, #16263a);
+    --app-line: light-dark(#4a78a8, #6ea8e0);
+    --actor-fill: light-dark(#fdf3e1, #3a2a10);
+    --actor-line: light-dark(#b07d2b, #d9a654);
+  }
+  @media (forced-colors: active) {
+    :root {
+      --page: Canvas;
+      --text: CanvasText;
+      --line: CanvasText;
+      --app-fill: Canvas;
+      --app-line: CanvasText;
+      --actor-fill: Canvas;
+      --actor-line: CanvasText;
+    }
+  }
+  body { margin: 24px; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 14px; }
   svg { max-width: 100%; height: auto; font-size: 12px; }
-  text { text-anchor: middle; dominant-baseline: middle; fill: #1f2328; }
-  .hex { fill: #eef4fb; stroke: #4a78a8; stroke-width: 2; }
+  text { text-anchor: middle; dominant-baseline: middle; fill: var(--text); }
+  .hex { fill: var(--app-fill); stroke: var(--app-line); stroke-width: 2; }
   .app-name { font-size: 15px; font-weight: 600; }
-  .port { fill: #ffffff; stroke: #4a78a8; stroke-width: 1.5; }
-  .actor { fill: #fdf3e1; stroke: #b07d2b; stroke-width: 1.5; }
-  .adapter { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
-  .default { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 5 3; }
-  .arrow { stroke: #57606a; stroke-width: 1.5; marker-end: url(#head); }
+  .port { fill: var(--page); stroke: var(--app-line); stroke-width: 1.5; }
+  .actor { fill: var(--actor-fill); stroke: var(--actor-line); stroke-width: 1.5; }
+  .adapter { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+  .default { fill: var(--page); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .arrow { stroke: var(--line); stroke-width: 1.5; marker-end: url(#head); }
+  .head { fill: var(--line); }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 1380 240" role="img" aria-label="App name: the whole picture">
+<figure>
+<svg viewBox="0 0 1380 240" role="img">
+  <title>App name: the whole picture</title>
   <defs>
     <marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a" />
+      <path class="head" d="M0,0 L10,5 L0,10 z" />
     </marker>
   </defs>
 
@@ -167,6 +203,8 @@ One driving port and one driven port, both in row 0. [bluezone.html](bluezone.ht
   <line class="arrow" x1="860" y1="110" x2="910" y2="138" />
   <line class="arrow" x1="1150" y1="82" x2="1190" y2="110" />
 </svg>
+<figcaption>The Actors, Ports and Adapters tables of the design document give the same content as text.</figcaption>
+</figure>
 </body>
 </html>
 ```
