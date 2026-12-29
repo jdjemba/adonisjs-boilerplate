@@ -18,7 +18,7 @@ Use-case modeling can split actors finely, and an architecture can split ports f
 
 That reason is an intention. A driving port serves one goal or a set of related goals, often under one set of permissions. The car driver and the parking inspector come to the app for different things and hold different rights. They get different ports. A sales manager who sometimes does a clerk's job uses the clerk's port for that job. The manager's own port then contains only the requests that a clerk can't make. Each port ends up with one set of permissions.
 
-A driven port takes its intention from what the app does with the actor. The app gets information from it or sends information to it, and sometimes works the controls of a device. Each of these intentions gives the port a first name until the design finds a better one.
+A driven port takes its intention from what the app does with the actor. The app needs information from it or sends information to it. With a device, the app works its controls. Some intentions come up in most apps, such as getting information from a repository or notifying someone. Each of these gives a port a first name until the design finds a better one. Other intentions exist, and a port for one of them gets its own name.
 
 ## The default Interactor
 
@@ -28,9 +28,9 @@ A port with only a real adapter needs its technology running to be tested, such 
 
 TypeScript erases interfaces when it compiles. Nothing is left at runtime for a container to look up. An abstract class stays after compilation. The AdonisJS container uses it as the token to inject a port. A Provider binds the token to the class that supplies it, and a test can swap that class for a fake. The abstract class also states the contract, like an interface.
 
-## Time as a driven port
+## Identity at the port
 
-The current time is input that the app doesn't control. When the app reads it through a port, a test can fix it. An operation that depends on time then gives the same result on each run. For one operation, a clock argument does the same. With several operations, though, it spreads through every signature, and a driven port avoids that spread.
+Signing in depends on technology, such as a session cookie or a token. The driving adapter does this work. The app receives the result as a plain ID, so a test can call an operation as any actor without signing in. Treating the record of another actor as not found keeps the port from revealing that the record exists.
 
 ## Exceptions in the contract
 

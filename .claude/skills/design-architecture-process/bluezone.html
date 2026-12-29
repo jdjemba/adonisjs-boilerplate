@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BlueZone: the whole picture</title>
+<style>
+  body { margin: 24px; font-family: system-ui, sans-serif; }
+  svg { max-width: 100%; height: auto; font-size: 12px; }
+  text { text-anchor: middle; dominant-baseline: middle; fill: #1f2328; }
+  .hex { fill: #eef4fb; stroke: #4a78a8; stroke-width: 2; }
+  .app-name { font-size: 15px; font-weight: 600; }
+  .port { fill: #ffffff; stroke: #4a78a8; stroke-width: 1.5; }
+  .actor { fill: #fdf3e1; stroke: #b07d2b; stroke-width: 1.5; }
+  .adapter { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+  .default { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .arrow { stroke: #57606a; stroke-width: 1.5; marker-end: url(#head); }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1380 630" role="img" aria-label="BlueZone: the whole picture">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a" />
+    </marker>
+  </defs>
+
+  <!-- App -->
+  <polygon class="hex" points="690,20 870,70 870,560 690,610 510,560 510,70" />
+  <text class="app-name" x="690" y="55">BlueZone</text>
+
+  <!-- Driving port 0 (cy = 110) -->
+  <rect class="port" x="520" y="88" width="160" height="44" rx="6" />
+  <text x="600" y="110">for parking cars</text>
+  <rect class="actor" x="20" y="88" width="170" height="44" rx="22" />
+  <text x="105" y="110">Car driver</text>
+  <rect class="adapter" x="230" y="60" width="240" height="44" />
+  <text x="350" y="82">Controller action and Inertia page</text>
+  <rect class="default" x="230" y="116" width="240" height="44" />
+  <text x="350" y="138">Japa tests</text>
+  <line class="arrow" x1="190" y1="110" x2="230" y2="82" />
+  <line class="arrow" x1="470" y1="82" x2="520" y2="110" />
+  <line class="arrow" x1="470" y1="138" x2="520" y2="110" />
+
+  <!-- Driving port 1 (cy = 240) -->
+  <rect class="port" x="520" y="218" width="160" height="44" rx="6" />
+  <text x="600" y="240">for checking cars</text>
+  <rect class="actor" x="20" y="218" width="170" height="44" rx="22" />
+  <text x="105" y="240">Parking inspector</text>
+  <rect class="adapter" x="230" y="190" width="240" height="44" />
+  <text x="350" y="212">Controller action and Inertia page</text>
+  <rect class="default" x="230" y="246" width="240" height="44" />
+  <text x="350" y="268">Japa tests</text>
+  <line class="arrow" x1="190" y1="240" x2="230" y2="212" />
+  <line class="arrow" x1="470" y1="212" x2="520" y2="240" />
+  <line class="arrow" x1="470" y1="268" x2="520" y2="240" />
+
+  <!-- Driven port 0 (cy = 110) -->
+  <rect class="port" x="700" y="88" width="160" height="44" rx="6" />
+  <text x="780" y="110">for obtaining rates</text>
+  <rect class="adapter" x="910" y="60" width="240" height="44" />
+  <text x="1030" y="82">Rate file reader</text>
+  <rect class="default" x="910" y="116" width="240" height="44" />
+  <text x="1030" y="138">In-memory rates fake</text>
+  <rect class="actor" x="1190" y="88" width="170" height="44" rx="22" />
+  <text x="1275" y="110">Rate files</text>
+  <line class="arrow" x1="860" y1="110" x2="910" y2="82" />
+  <line class="arrow" x1="860" y1="110" x2="910" y2="138" />
+  <line class="arrow" x1="1150" y1="82" x2="1190" y2="110" />
+
+  <!-- Driven port 1 (cy = 240) -->
+  <rect class="port" x="700" y="218" width="160" height="44" rx="6" />
+  <text x="780" y="240">for storing permits</text>
+  <rect class="adapter" x="910" y="190" width="240" height="44" />
+  <text x="1030" y="212">Lucid permit repository</text>
+  <rect class="default" x="910" y="246" width="240" height="44" />
+  <text x="1030" y="268">In-memory permits fake</text>
+  <rect class="actor" x="1190" y="218" width="170" height="44" rx="22" />
+  <text x="1275" y="240">Permit database</text>
+  <line class="arrow" x1="860" y1="240" x2="910" y2="212" />
+  <line class="arrow" x1="860" y1="240" x2="910" y2="268" />
+  <line class="arrow" x1="1150" y1="212" x2="1190" y2="240" />
+
+  <!-- Driven port 2 (cy = 370) -->
+  <rect class="port" x="700" y="348" width="160" height="44" rx="6" />
+  <text x="780" y="370">for paying</text>
+  <rect class="adapter" x="910" y="320" width="240" height="44" />
+  <text x="1030" y="342">HTTP client for the payment system</text>
+  <rect class="default" x="910" y="376" width="240" height="44" />
+  <text x="1030" y="398">Payment fake</text>
+  <rect class="actor" x="1190" y="348" width="170" height="44" rx="22" />
+  <text x="1275" y="370">Payment system</text>
+  <line class="arrow" x1="860" y1="370" x2="910" y2="342" />
+  <line class="arrow" x1="860" y1="370" x2="910" y2="398" />
+  <line class="arrow" x1="1150" y1="342" x2="1190" y2="370" />
+
+  <!-- Driven port 3 (cy = 500) -->
+  <rect class="port" x="700" y="478" width="160" height="44" rx="6" />
+  <text x="780" y="500">for getting time</text>
+  <rect class="adapter" x="910" y="450" width="240" height="44" />
+  <text x="1030" y="472">System clock</text>
+  <rect class="default" x="910" y="506" width="240" height="44" />
+  <text x="1030" y="528">Fixed clock fake</text>
+  <rect class="actor" x="1190" y="478" width="170" height="44" rx="22" />
+  <text x="1275" y="500">Clock</text>
+  <line class="arrow" x1="860" y1="500" x2="910" y2="472" />
+  <line class="arrow" x1="860" y1="500" x2="910" y2="528" />
+  <line class="arrow" x1="1150" y1="472" x2="1190" y2="500" />
+</svg>
+</body>
+</html>
