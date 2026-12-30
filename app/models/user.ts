@@ -1,6 +1,16 @@
 import { UserSchema } from '#database/schema'
+import { beforeSave } from '@adonisjs/lucid/orm'
+import hash from '@adonisjs/core/services/hash'
 
 export default class User extends UserSchema {
+  // flow-allow cryptography.md: no withAuthFinder mixin. AuthService checks the password. This hook hashes it on save.
+  @beforeSave()
+  static async hashPassword(user: User) {
+    if (user.$dirty.password) {
+      user.password = await hash.make(user.password)
+    }
+  }
+
   get fullName(): string {
     return `${this.firstName} ${this.lastName}`.trim()
   }
