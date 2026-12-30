@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth: the whole picture</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #0d1117);
+    --text: light-dark(#1f2328, #e6edf3);
+    --line: light-dark(#57606a, #8b949e);
+    --app-fill: light-dark(#eef4fb, #16263a);
+    --app-line: light-dark(#4a78a8, #6ea8e0);
+    --actor-fill: light-dark(#fdf3e1, #3a2a10);
+    --actor-line: light-dark(#b07d2b, #d9a654);
+  }
+  @media (forced-colors: active) {
+    :root {
+      --page: Canvas;
+      --text: CanvasText;
+      --line: CanvasText;
+      --app-fill: Canvas;
+      --app-line: CanvasText;
+      --actor-fill: Canvas;
+      --actor-line: CanvasText;
+    }
+  }
+  body { margin: 24px; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 14px; }
+  svg { max-width: 100%; height: auto; font-size: 12px; }
+  text { text-anchor: middle; dominant-baseline: middle; fill: var(--text); }
+  .hex { fill: var(--app-fill); stroke: var(--app-line); stroke-width: 2; }
+  .app-name { font-size: 15px; font-weight: 600; }
+  .port { fill: var(--page); stroke: var(--app-line); stroke-width: 1.5; }
+  .actor { fill: var(--actor-fill); stroke: var(--actor-line); stroke-width: 1.5; }
+  .adapter { fill: var(--page); stroke: var(--line); stroke-width: 1.5; }
+  .default { fill: var(--page); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .arrow { stroke: var(--line); stroke-width: 1.5; marker-end: url(#head); }
+  .head { fill: var(--line); }
+</style>
+</head>
+<body>
+<figure>
+<svg viewBox="0 0 1380 370" role="img">
+  <title>Auth: the whole picture</title>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="head" d="M0,0 L10,5 L0,10 z" />
+    </marker>
+  </defs>
+
+  <!-- App -->
+  <polygon class="hex" points="690,20 870,70 870,300 690,350 510,300 510,70" />
+  <text class="app-name" x="690" y="55">Auth</text>
+
+  <!-- Driving port (cy = 175) -->
+  <rect class="port" x="520" y="153" width="160" height="44" rx="6" />
+  <text x="600" y="175">for doing something</text>
+  <rect class="actor" x="20" y="68" width="170" height="44" rx="22" />
+  <text x="105" y="90">Visitor</text>
+  <rect class="actor" x="20" y="153" width="170" height="44" rx="22" />
+  <text x="105" y="175">Member</text>
+  <rect class="adapter" x="230" y="68" width="240" height="44" />
+  <text x="350" y="90">NewAccountController + Signup page</text>
+  <rect class="adapter" x="230" y="153" width="240" height="44" />
+  <text x="350" y="175">SessionController + Login page</text>
+  <rect class="default" x="230" y="238" width="240" height="44" />
+  <text x="350" y="260">Browser tests</text>
+  <line class="arrow" x1="190" y1="90" x2="230" y2="90" />
+  <line class="arrow" x1="190" y1="175" x2="230" y2="175" />
+  <line class="arrow" x1="470" y1="90" x2="520" y2="175" />
+  <line class="arrow" x1="470" y1="175" x2="520" y2="175" />
+  <line class="arrow" x1="470" y1="260" x2="520" y2="175" />
+
+  <!-- Driven port (cy = 110) -->
+  <rect class="port" x="700" y="88" width="160" height="44" rx="6" />
+  <text x="780" y="110">for storing users</text>
+  <rect class="adapter" x="910" y="60" width="240" height="44" />
+  <text x="1030" y="82">LucidUserRepository</text>
+  <rect class="default" x="910" y="116" width="240" height="44" />
+  <text x="1030" y="138">LucidUserRepository, test database</text>
+  <rect class="actor" x="1190" y="88" width="170" height="44" rx="22" />
+  <text x="1275" y="110">User storage</text>
+  <line class="arrow" x1="860" y1="110" x2="910" y2="82" />
+  <line class="arrow" x1="860" y1="110" x2="910" y2="138" />
+  <line class="arrow" x1="1150" y1="82" x2="1190" y2="110" />
+
+  <!-- The User model hook, which each save through the adapter runs -->
+  <rect class="port" x="700" y="214" width="160" height="52" rx="6" />
+  <text x="780" y="231">A hook on User</text>
+  <text x="780" y="249">hashes the password</text>
+  <line class="arrow" x1="910" y1="95" x2="860" y2="240" />
+</svg>
+<figcaption>The Actors, Ports and Adapters tables of the design document give the same content as text. Each save through the Lucid adapter runs the hook on <code>User</code>.</figcaption>
+</figure>
+</body>
+</html>
