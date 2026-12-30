@@ -1,4 +1,6 @@
-import User from '#models/user'
+import { inject } from '@adonisjs/core'
+import { errors } from '@adonisjs/auth'
+import { ForDoingSomething } from '#ports/for_doing_something'
 import { loginValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -7,9 +9,14 @@ export default class SessionController {
     return inertia.render('auth/login', {})
   }
 
-  async store({ request, auth, response }: HttpContext) {
+  @inject()
+  async store({ request, auth, response }: HttpContext, app: ForDoingSomething) {
     const { email, password } = await request.validateUsing(loginValidator)
-    const user = await User.verifyCredentials(email, password)
+    const user = await app.validateCredentials(email, password)
+
+    if (!user) {
+      throw new errors.E_INVALID_CREDENTIALS('Invalid user credentials')
+    }
 
     await auth.use('web').login(user)
     response.redirect().toRoute('dashboard')
@@ -17,6 +24,6 @@ export default class SessionController {
 
   async destroy({ auth, response }: HttpContext) {
     await auth.use('web').logout()
-    response.redirect().toRoute('session.create')
+    response.redirect().toPath('/')
   }
 }
