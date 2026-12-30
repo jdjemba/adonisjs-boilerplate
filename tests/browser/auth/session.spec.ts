@@ -3,6 +3,7 @@ import testUtils from '@adonisjs/core/services/test_utils'
 import { Scrypt } from '@adonisjs/core/hash/drivers/scrypt'
 import db from '@adonisjs/lucid/services/db'
 import User from '#models/user'
+import HashPlainTextPasswords from '#database/migrations/1798626604873_hash_plain_text_passwords'
 
 test.group('Session', (group) => {
   group.each.setup(() => testUtils.db().truncate())
@@ -79,5 +80,22 @@ test.group('Session', (group) => {
     await secondPage.getByRole('button', { name: 'Sign in', exact: true }).click()
 
     await secondPage.assertPath('/dashboard')
+  })
+
+  test('a member with a clear-text password signs in after the migration', async ({
+    visit,
+    route,
+  }) => {
+    const user = await User.create({ email: 'ada@example.com', password: 'long-enough-password' })
+    await db.from('users').where('id', user.id).update({ password: 'long-enough-password' })
+
+    await new HashPlainTextPasswords(db.connection(), 'hash_plain_text_passwords').execUp()
+
+    const page = await visit(route('session.create'))
+    await page.getByLabel('Email', { exact: true }).fill('ada@example.com')
+    await page.getByLabel('Password', { exact: true }).fill('long-enough-password')
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+
+    await page.assertPath('/dashboard')
   })
 })
